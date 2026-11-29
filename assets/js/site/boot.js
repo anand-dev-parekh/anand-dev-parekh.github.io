@@ -51,10 +51,25 @@ export function setPlain(on) {
   location.reload();
 }
 
+/*
+  Interactive figures inside posts. The router swaps pages with innerHTML, so
+  a <script> in a post would never run on client-side navigation; instead the
+  page is scanned here, on load and after every swap. The module is only
+  fetched on pages that have a figure. Unlike the ambient world these are
+  content, so they mount in plain mode too.
+*/
+export function mountPageWidgets(root) {
+  if (!root || !root.querySelector(".rummy-viz")) return;
+  import("../rummy/viz.js")
+    .then(m => m.mountAll(root))
+    .catch(err => console.error("rummy viz failed to load", err));
+}
+
 function start() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const plain = readMode();
   document.documentElement.dataset.mode = plain ? "plain" : "world";
+  mountPageWidgets(document.querySelector("[data-page]"));
   if (plain) return;
 
   const cluster = new Cluster({ seed: (Math.random() * 1e9) | 0 });
@@ -105,7 +120,7 @@ function start() {
   });
   consumers.push(statusbar);
   consumers.push(drawer);
-  consumers.push(mountRouter(cluster, { statusbar, reduced }));
+  consumers.push(mountRouter(cluster, { statusbar, reduced, onSwap: mountPageWidgets }));
 
   // The first page view becomes the first log entry, once there's a leader.
   let seeded = false;

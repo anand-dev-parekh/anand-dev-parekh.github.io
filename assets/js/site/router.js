@@ -32,6 +32,7 @@ function isPlainLeftClick(e) {
 export function mountRouter(cluster, opts = {}) {
   const statusbar = opts.statusbar;
   const reduced = opts.reduced;
+  const onSwap = opts.onSwap || (() => {});
   const main = document.querySelector("[data-page]");
   if (!main) return { render() {} };
 
@@ -86,6 +87,7 @@ export function mountRouter(cluster, opts = {}) {
     if (window.MathJax && window.MathJax.typesetPromise) {
       window.MathJax.typesetPromise([main]).catch(() => {});
     }
+    onSwap(main);
 
     const heading = main.querySelector("h1");
     if (heading) {

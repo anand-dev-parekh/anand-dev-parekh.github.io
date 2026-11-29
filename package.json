@@ -6,6 +6,6 @@
   "scripts": {
     "dev": "PATH=\"$(brew --prefix ruby 2>/dev/null)/bin:$PATH\" bundle exec jekyll serve",
     "build": "PATH=\"$(brew --prefix ruby 2>/dev/null)/bin:$PATH\" JEKYLL_ENV=production bundle exec jekyll build",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   }
 }
