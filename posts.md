@@ -12,7 +12,8 @@ No posts yet.
   <a class="wrow" href="{{ post.url | relative_url }}">
     <span>
       <span class="wt">{{ post.title | escape }}</span>
-      {%- if site.show_excerpts and post.excerpt %}<br><span class="wd">{{ post.excerpt | strip_html | truncate: 110 }}</span>{% endif -%}
+      {%- assign summary = post.description | default: post.excerpt -%}
+      {%- if site.show_excerpts and summary %}<br><span class="wd">{{ summary | strip_html | truncate: 110 }}</span>{% endif -%}
     </span>
     <span class="wm mono"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></span>
   </a>
